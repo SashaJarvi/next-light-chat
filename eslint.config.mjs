@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // server.js is the CommonJS echo server given verbatim in the brief; it
+    // runs standalone via `node server.js`, outside the Next.js app/bundle.
+    "server.js",
   ]),
 ]);
 
