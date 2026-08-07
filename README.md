@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Live Chat Support
+
+A `/chat` mini-page combining a server-rendered meetings list (TanStack Query on top) with a
+resilient WebSocket chat. Built with Next.js (App Router), TypeScript, TanStack Query, Zustand,
+and Tailwind CSS, organized with Feature-Sliced Design. See [`PLAN.md`](./PLAN.md) for the full
+design and architecture rationale.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy the environment example (defaults already point at the local echo server):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the Next.js app **and** the WebSocket echo server together:
 
-## Learn More
+```bash
+pnpm dev:all
+```
 
-To learn more about Next.js, take a look at the following resources:
+Or run them separately in two terminals:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev   # Next.js dev server on http://localhost:3000
+pnpm ws    # WebSocket echo server on ws://localhost:8081
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000/chat](http://localhost:3000/chat).
 
-## Deploy on Vercel
+The echo server (`server.js`) replies to every message after a 300ms delay and forcibly
+disconnects every 25–35s to simulate flaky connectivity — the chat is built to detect that,
+show it, and recover from it automatically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start the Next.js dev server |
+| `pnpm ws` | Start the WebSocket echo server |
+| `pnpm dev:all` | Start both concurrently |
+| `pnpm build` | Production build |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | ESLint |
+| `pnpm lint:fsd` | Feature-Sliced Design structure/import checks (Steiger) |
+| `pnpm test` | Run the Jest test suite |
+| `pnpm test:coverage` | Run tests with coverage (enforces an 80% threshold on all metrics) |
+
+## Architecture
+
+Code lives under `src/`, organized by Feature-Sliced Design layers (`views`, `widgets`,
+`features`, `entities`, `shared`); the root `app/` directory is the Next.js App Router / FSD
+App layer and stays a thin routing shell. See `PLAN.md` for the full layer map and the reasoning
+behind renaming FSD's `pages` layer to `views` (Next.js reserves `pages`/`src/pages` for the
+Pages Router).
