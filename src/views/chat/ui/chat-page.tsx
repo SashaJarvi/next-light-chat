@@ -3,7 +3,7 @@ import { getQueryClient } from "@/shared/api";
 import { meetingsQueryKey } from "@/entities/meeting";
 import { getMeetings } from "@/entities/meeting/server";
 import { MeetingsBoard } from "@/widgets/meetings-board";
-import { Panel } from "@/shared/ui/panel";
+import { ChatBox } from "@/widgets/chat-box";
 
 export async function ChatPage() {
   const queryClient = getQueryClient();
@@ -20,9 +20,7 @@ export async function ChatPage() {
       <HydrationBoundary state={dehydrate(queryClient)}>
         <MeetingsBoard />
       </HydrationBoundary>
-      <Panel title="Live chat support" className="lg:h-[32rem]">
-        <p className="px-4 py-6 text-sm text-zinc-500 dark:text-zinc-400">Coming soon.</p>
-      </Panel>
+      <ChatBox />
     </main>
   );
 }

@@ -12,6 +12,12 @@ const config: Config = {
   coverageProvider: "v8",
   testEnvironment: "jsdom",
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
+  // next/jest resolves the `@/*` alias for statically-compiled imports via
+  // SWC, but jest.mock("@/...") passes the raw string straight to Jest's
+  // resolver, bypassing that. This mapping covers that case too.
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/src/$1",
+  },
   testPathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/node_modules/"],
   collectCoverageFrom: [
     "src/**/*.{ts,tsx}",
