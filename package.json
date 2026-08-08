@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "lint:fsd": "steiger ./src",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "jest",
     "test:coverage": "jest --coverage",
     "ws": "node server.js",
